@@ -1,4 +1,3 @@
-```markdown
 # Eduardo Inocencio
 
 ### Tech Lead | Automation, Software Engineering & Artificial Intelligence
@@ -46,4 +45,3 @@ I am a technical leader with more than 10 years of experience designing and deli
 **Data:** `Power BI` · `Pandas` · `dbt` · `DuckDB` · `SQL Databases`
 
 **Cloud and DevOps:** `Azure` · `AWS` · `Docker` · `GitHub Actions` · `Git`
-```
