@@ -1,63 +1,49 @@
-<!--
-**EduardoVitorInocencio/EduardoVitorInocencio** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+```markdown
+# Eduardo Inocencio
 
-Here are some ideas to get you started:
+### Tech Lead | Automation, Software Engineering & Artificial Intelligence
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Eduardo_Inocencio-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/eduardoinocencio/)
+[![Email](https://img.shields.io/badge/Email-Contact_Me-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:eduardovitor16@gmail.com)
+[![Medium](https://img.shields.io/badge/Medium-Articles-000000?style=flat-square&logo=medium&logoColor=white)](https://medium.com/@eduardovitor16)
 
-**Aplicações e dados**
+I am a technical leader with more than 10 years of experience designing and delivering automation, software, data and AI solutions. I lead projects from discovery and architecture through development, deployment and adoption, combining hands-on experience with Python, FastAPI, React, TypeScript, SQL, Power BI and cloud platforms. My work also includes AI agents, data products, Business Intelligence, technical education and mentoring.
 
-![Power BI](https://img.shields.io/badge/Power%20BI%20-%20%2317E0AB?logo=Power%20BI&logoColor=%23ffffff)
-![Python](https://img.shields.io/badge/Python%20-%20%23523DE0?logo=Python&logoColor=%23ffffff)
-![MySQL](https://img.shields.io/badge/-MySQL-333333?style=flat&logo=mysql)
-![Microsoft SQL Server](https://img.shields.io/badge/Microsoft%20SQL%20Server-%20%23CC2927?logo=Microsoft%20SQL%20Server&logoColor=%23ffffff)
-![Google BigQuery](https://img.shields.io/badge/Google%20BigQuery-%20%23669DF6?logo=Google%20BigQuery&logoColor=%23ffffff)
-![Java](https://img.shields.io/badge/-Java-333333?style=flat&logo=Java&logoColor=007396)
-![JavaScript](https://img.shields.io/badge/-JavaScript-333333?style=flat&logo=javascript)
-![HTML5](https://img.shields.io/badge/-HTML5-333333?style=flat&logo=HTML5)
-![CSS](https://img.shields.io/badge/-CSS-333333?style=flat&logo=CSS3&logoColor=1572B6)
+## Core Expertise
 
-**Utilidades**
+- **Automation and Software Engineering** — Internal applications, APIs, integrations and process automation.
+- **Artificial Intelligence and AI Agents** — LLM applications, agent workflows, RAG and multi-provider architectures.
+- **Data and Business Intelligence** — Data products, analytics, dashboards and decision-support solutions.
+- **Cloud and Data Engineering** — Data pipelines, serverless architectures, databases and deployment workflows.
+- **Technical Leadership and Mentoring** — Architecture, project delivery, code review, training and team development.
 
-![dbt](https://img.shields.io/badge/dbt%20-%20%23E17014?logo=dbt&logoColor=%23ffffff)
+## Featured Projects
 
-**DevOps**
+- [**Quick Insights AI Powered**](https://github.com/EduardoVitorInocencio/ei_poc_QuickInsightsAIPowered) — Multi-agent application for analyzing sales data, routing external queries and delivering insights through CLI, FastAPI and Streamlit interfaces.  
+  `Python` `FastAPI` `Streamlit` `SQLite` `LLMs`
 
-![Git](https://img.shields.io/badge/-Git-333333?style=flat&logo=git)
-![GitHub](https://img.shields.io/badge/-GitHub-333333?style=flat&logo=github)
+- [**Text Summarization App — AI Powered**](https://github.com/EduardoVitorInocencio/TextSummarizationApp-AIPowered) — Multi-provider LLM application for text summarization and AI-assisted spreadsheet analysis.  
+  `Python` `FastAPI` `LangChain` `OpenAI` `Groq` `Pandas`
 
-**Ferramentas de desenvolvimento**
+- [**Multi-Agent Chat**](https://github.com/EduardoVitorInocencio/ei_multi-agent-chat) — Structured multi-agent simulation integrating models from OpenAI, Groq and Ollama.  
+  `Python` `OpenAI` `Groq` `Ollama`
 
-![Visual Studio Code](https://img.shields.io/badge/-Visual%20Studio%20Code-333333?style=flat&logo=visual-studio-code&logoColor=007ACC)
-![Jupyter](https://img.shields.io/badge/Jupyter%20-%20%23F37626?logo=Jupyter&logoColor=%23ffffff)
-![Trello](https://img.shields.io/badge/-Trello-333333?style=flat&logo=trello&logoColor=007ACC)
-![Figma](https://img.shields.io/badge/-Figma-333333?style=flat&logo=figma&logoColor=007ACC)
-![Microsoft Excel](https://img.shields.io/badge/Microsoft%20Excel%20-%20%23217346?logo=Microsoft%20Excel&logoColor=%23ffffff)
+- [**PPTX Shape Extractor**](https://github.com/EduardoVitorInocencio/ei-PPTXShapeExtractor) — Automation tool that extracts PowerPoint shapes, charts and grouped elements into structured JSON.  
+  `Python` `python-pptx` `JSON`
 
+- [**Chat With Your PDF**](https://github.com/EduardoVitorInocencio/ChatWithYourPDF) — RAG prototype that indexes PDF documents and answers questions using vector search.  
+  `Python` `LangChain` `OpenAI` `FAISS`
 
---- 
+- [**Event Announcement System — Serverless**](https://github.com/EduardoVitorInocencio/ei_eventAnnoucementSystem_Serverless) — Serverless event and subscription architecture built with managed AWS services.  
+  `Python` `AWS Lambda` `API Gateway` `S3` `SNS`
 
-### 🏆 GitHub Profile Trophy
+## Technology Stack
 
-<p align="center">
-  <a
-    href="https://github.com/ryo-ma/github-profile-trophy"
-    title="repositório de troféus"
-  >
-    <img
-      width="800"
-      src="https://github-profile-trophy.vercel.app/?username=EduardoVitorInocencio&column=8&theme=darkhub&no-frame=true&no-bg=true"
-    />
-  </a>
-</p>
+**Software Engineering:** `Python` · `FastAPI` · `React` · `TypeScript` · `SQL`
 
----
+**Artificial Intelligence:** `OpenAI SDK` · `LangChain` · `LangGraph` · `RAG` · `Ollama`
 
+**Data:** `Power BI` · `Pandas` · `dbt` · `DuckDB` · `SQL Databases`
+
+**Cloud and DevOps:** `Azure` · `AWS` · `Docker` · `GitHub Actions` · `Git`
+```
