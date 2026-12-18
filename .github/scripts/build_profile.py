@@ -45,8 +45,9 @@ def write(name, content):
     (OUT / name).write_text(content, encoding='utf-8')
 
 def surface(w, h):
-    return (f'<rect width="{w}" height="{h}" fill="#0a0a0a"/>'
-            f'<rect x="4.5" y="4.5" width="{w-9}" height="{h-9}" rx="14" '
+    # Keep the canvas transparent so the gaps between adjacent cards inherit
+    # GitHub's theme; only the card itself uses the cover's black background.
+    return (f'<rect x="4.5" y="4.5" width="{w-9}" height="{h-9}" rx="14" '
             'fill="#0a0a0a" stroke="#333"/>')
 
 def wrap(text, size, width):
@@ -63,10 +64,10 @@ def wrap(text, size, width):
     return lines
 
 def heading(name, label, right):
-    b = '<rect width="880" height="38" fill="#0a0a0a"/>'
-    b += txt(label, 10, 26, 17, '#eee')
-    b += txt(right, 730, 26, 12, '#999', 138)
-    write(name + '.svg', svg(label, 880, 38, b))
+    # Section labels stay transparent, matching the original profile headings.
+    b = txt(label, 12, 22, 16, '#bbb', 850)
+    b += txt(right, 730, 22, 11, '#888', 138)
+    write(name + '.svg', svg(label, 880, 30, b))
 
 def projects(items):
     for p in items:
