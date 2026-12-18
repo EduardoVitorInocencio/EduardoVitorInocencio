@@ -1,109 +1,158 @@
-"""Build the GitHub profile SVGs. Uses only Python's standard library."""
+"""Generate the black Bento profile from profile.json and Geist Pixel outlines.
+
+Run from any directory with Python 3. No third-party packages are required.
+"""
 from pathlib import Path
 from html import escape
-import json, math, sys
+import json, math, re
 
-ROOT=Path(__file__).resolve().parents[2] if Path(__file__).parent.name=='scripts' else Path(__file__).resolve().parent
-HERE=Path(__file__).resolve().parent
-FONT=json.loads((HERE/'geist-pixel-glyphs.json').read_text())
-GLYPHS=FONT['glyphs']
-OUT=ROOT/'src'/'ascii'
-OUT.mkdir(parents=True,exist_ok=True)
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+OUT = ROOT / 'src' / 'ascii'
+OUT.mkdir(parents=True, exist_ok=True)
+FONT = json.loads((HERE / 'geist-pixel-glyphs.json').read_text(encoding='utf-8'))
+GLYPHS = FONT['glyphs']
 
-def esc(s):return escape(str(s),quote=True)
-def measure(s,size):return sum(GLYPHS.get(c,GLYPHS['?'])[0] for c in s)*size/FONT['units']
-def txt(s,x,y,size=16,color='#ddd',max_width=None):
-    if max_width and measure(s,size)>max_width:size*=max_width/measure(s,size)
-    scale=size/FONT['units'];pos=0;parts=[]
-    for c in s:
-        width,d=GLYPHS.get(c,GLYPHS['?'])
-        if d:parts.append(f'<path transform="translate({pos} 0)" d="{d}"/>')
-        pos+=width
-    return f'<g fill="{color}" transform="translate({x} {y}) scale({scale:.6f})">{"".join(parts)}</g>'
-def svg(label,w,h,body):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title"><title id="title">{esc(label)}</title>{body}</svg>\n'
-def surface(w,h):
-    return f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="9" fill="#0a0a0a" stroke="#303030"/>'
-def write(name,s): (OUT/name).write_text(s,encoding='utf-8')
-def bar(label,w=880):
-    return txt(label,18,22,13,'#aaa')+f'<path d="M1 32H{w-1}" stroke="#262626"/>'
-def orb():
-    out=[];frames=14;count=560
-    for frame in range(frames+1):
-        t=frame/frames*math.tau;points=[]
-        for i in range(count):
-            v=1-2*(i+.5)/count;lat=math.acos(v);lon=i*2.3999632297
-            r=76*(1+.075*math.sin(5*lat+3*lon+t)+.03*math.cos(8*lat-t*2))
-            x=r*math.sin(lat)*math.cos(lon+t);y=r*math.cos(lat);z=r*math.sin(lat)*math.sin(lon+t)
-            f=460/(460-z);px=440+x*f;py=165+y*f
-            points.append(f'M{px:.1f} {py:.1f}h1.8v1.8h-1.8z')
-        out.append(''.join(points))
-    anim=';'.join(out)
-    body=f'<path fill="#d0d0d0" opacity=".7" d="{out[0]}"><animate attributeName="d" dur="9s" repeatCount="indefinite" values="{anim}"/></path>'
-    for k,ang in enumerate([-27,13,43]):
-        body+=f'<g transform="translate(440 165) rotate({ang})"><ellipse rx="{133+k*10}" ry="{29+k*7}" fill="none" stroke="#999" stroke-opacity=".65" stroke-width="1"/><circle r="2.5" fill="#eee"><animateMotion dur="{7+k*2}s" repeatCount="indefinite" path="M{133+k*10} 0 A{133+k*10} {29+k*7} 0 1 1 -{133+k*10} 0 A{133+k*10} {29+k*7} 0 1 1 {133+k*10} 0"/></circle></g>'
-    return body
-def hero():
-    # The contact strip follows this panel in README.md. Its four images
-    # are separate links, so each destination stays independently clickable.
-    body='<path d="M.5 199 V9 Q.5 .5 9 .5 H871 Q879.5 .5 879.5 9 V199" fill="#0a0a0a" stroke="#303030"/>'
-    body+=bar('~/eduardo')+txt('São Paulo, Brazil',724,22,13,'#aaa',138)
-    body+='<g transform="translate(688 110) scale(.74) translate(-440 -165)">'+orb()+'</g>'
-    body+=txt('Eduardo Inocencio',24,76,38,'#f5f5f5',510)
-    body+=txt('Tech Lead · AI Engineering · Automation',24,106,19,'#ddd',515)
-    body+=txt('Software, data and AI solutions from design to deployment.',24,140,16,'#bbb',510)
-    body+=txt('Python · FastAPI · React · TypeScript · SQL · Azure',24,173,15,'#aaa',510)
-    write('hero.svg',svg('Eduardo Inocencio · Tech Lead · AI Engineering · Automation · São Paulo, Brazil',880,200,body))
-def button(label,name):
-    left=name=='portfolio';right=name=='medium'
-    d='M.5 .5 H219.5 V32 Q219.5 41.5 210 41.5 H9 Q.5 41.5 .5 32 Z' if left else ('M.5 .5 H219.5 V32 Q219.5 41.5 210 41.5 H.5 Z' if right else 'M.5 .5 H219.5 V41.5 H.5 Z')
-    if left:d='M.5 .5 H219.5 V41.5 H9 Q.5 41.5 .5 33 Z'
-    body=f'<path d="{d}" fill="#141414" stroke="#303030"/>'
-    x=round((220-measure(label,15))/2,2)
-    body+=txt(label,x,26,15,'#ddd',200)
-    write('btn-'+name+'.svg',svg(label,220,42,body))
-def projects(data):
-    for p in data:
-        b=surface(880,112)+bar(f'[{p["index"]}] ~/{p["slug"]}')
-        b+=txt(p['status'],730,22,13,'#ccc',130)
-        b+='<rect x="18" y="44" width="50" height="50" rx="6" fill="#151515" stroke="#343434"/>'
-        b+=txt(p['symbol'],23,73,14,'#ddd',40)
-        b+=txt(p['title'],82,54,22,'#eee',760)+txt(p['description'],82,77,15,'#bbb',760)+txt(p['stack'],82,98,13,'#999',760)
-        write('proj-'+p['slug']+'.svg',svg(p['title']+' · '+p['status']+' · '+p['description'],880,112,b))
-def wrap(s,size,width):
-    lines=[];line=''
-    for word in s.split():
-        candidate=(line+' '+word).strip()
-        if line and measure(candidate,size)>width:lines.append(line);line=word
-        else:line=candidate
-    if line:lines.append(line)
+def esc(value):
+    return escape(str(value), quote=True)
+
+def measure(text, size):
+    return sum(GLYPHS.get(c, GLYPHS['?'])[0] for c in text) * size / FONT['units']
+
+def txt(text, x, y, size=16, color='#ddd', max_width=None):
+    text = str(text)
+    if max_width and measure(text, size) > max_width:
+        size *= max_width / measure(text, size)
+    scale = size / FONT['units']
+    pos, parts = 0, []
+    for c in text:
+        c = c if c in GLYPHS else '?'
+        width, path = GLYPHS[c]
+        if path:
+            parts.append(f'<use href="#g{ord(c)}" transform="translate({pos} 0)"/>')
+        pos += width
+    return f'<g fill="{color}" transform="translate({x} {y}) scale({scale:.6f} {-scale:.6f})">{"".join(parts)}</g>'
+
+def svg(label, width, height, body):
+    # Only include glyphs used by this image. SVG images do not load web fonts.
+    codes = sorted({int(n) for n in re.findall(r'href="#g(\d+)"', body)})
+    defs = ''.join(f'<path id="g{n}" d="{GLYPHS[chr(n)][1]}"/>' for n in codes)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+            f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title">'
+            f'<title id="title">{esc(label)}</title><defs>{defs}</defs>{body}</svg>\n')
+
+def write(name, content):
+    (OUT / name).write_text(content, encoding='utf-8')
+
+def surface(w, h):
+    return (f'<rect width="{w}" height="{h}" fill="#0a0a0a"/>'
+            f'<rect x="4.5" y="4.5" width="{w-9}" height="{h-9}" rx="14" '
+            'fill="#0a0a0a" stroke="#333"/>')
+
+def wrap(text, size, width):
+    lines, line = [], ''
+    for word in text.split():
+        trial = (line + ' ' + word).strip()
+        if line and measure(trial, size) > width:
+            lines.append(line)
+            line = word
+        else:
+            line = trial
+    if line:
+        lines.append(line)
     return lines
 
-def stack(rows):
-    entries=[(label,wrap(value,15,620)) for label,value in rows]
-    heights=[max(30,10+len(lines)*18) for _,lines in entries]
-    h=43+sum(heights);b=surface(880,h)+bar('~/technology-stack');y=35
-    for i,((label,lines),height) in enumerate(zip(entries,heights)):
-        b+=txt(label,18,y+16,15,'#eee',220)
-        for j,line in enumerate(lines):b+=txt(line,244,y+16+j*18,15,'#bbb',620)
-        y+=height
-        if i<len(entries)-1:b+=f'<path d="M18 {y-2}H862" stroke="#252525"/>'
-    write('stack.svg',svg('Technology stack',880,h,b))
-def music(tracks):
-    for i,p in enumerate(tracks,1):
-        b=surface(880,88)+f'<image x="12" y="12" width="64" height="64" href="{p["art"]}"/>'
-        b+=txt(f'[{i:02}]',88,21,12,'#999')+txt(p['title'],88,42,20,'#eee',470)+txt(p['artist'],88,59,14,'#bbb',470)+txt(p['album'],88,76,12,'#999',470)
-        for j in range(12):
-            x=630+j*7;hi=8+(j*17+i*11)%28
-            b+=f'<rect x="{x}" y="{44-hi/2}" width="3" height="{hi}" rx="1" fill="#aaa"><animate attributeName="height" values="{hi};{max(4,hi//3)};{hi}" dur="{.8+j*.04:.2f}s" begin="-{j*.1:.1f}s" repeatCount="indefinite"/></rect>'
-        b+=txt('Spotify',754,49,15,'#ddd',104)
-        write('music-'+str(i)+'.svg',svg(p['title']+' · '+p['artist']+' · '+p['album'],880,88,b))
-def main():
-    data=json.loads((HERE/'profile.json').read_text())
-    hero();projects(data['projects']);stack(data['stack']);music(data['tracks'])
-    for label,name in [('01 / Featured projects','featured'),('03 / GitHub activity','activity-heading'),('04 / Listening','listening-heading')]:
-        write(name+'.svg',svg(label,880,30,txt(label,12,22,16,'#bbb',850)))
+def heading(name, label, right):
+    b = '<rect width="880" height="38" fill="#0a0a0a"/>'
+    b += txt(label, 10, 26, 17, '#eee')
+    b += txt(right, 730, 26, 12, '#999', 138)
+    write(name + '.svg', svg(label, 880, 38, b))
 
-    for label,name in [('Portfolio · WIP','portfolio'),('LinkedIn','linkedin'),('Email','email'),('Medium','medium')]:button(label,name)
-    write('contact.svg',svg('Let’s connect · LinkedIn, Email, Medium',880,80,surface(880,80)+txt("Let's connect",355,34,20,'#eee',170)+txt('Eduardo Inocencio · São Paulo, Brazil',262,61,15,'#aaa',356)))
-if __name__=='__main__':main()
+def projects(items):
+    for p in items:
+        b = surface(440, 164)
+        b += txt('PROJECT / ' + p['index'], 16, 28, 12, '#999')
+        status = p['status']
+        sw = min(135, measure(status, 12) + 20)
+        b += f'<rect x="{424-sw:.1f}" y="13" width="{sw:.1f}" height="23" rx="11" fill="#151515" stroke="#444"/>'
+        b += txt(status, round(434-sw, 1), 29, 12, '#ddd', sw-15)
+        b += '<path d="M16 42H424" stroke="#292929"/>'
+        b += txt(p['title'], 16, 72, 23, '#f1f1f1', 408)
+        lines = wrap(p['description'], 15, 400)
+        for j, line in enumerate(lines[:2]):
+            b += txt(line, 16, 97 + 19*j, 15, '#bbb', 405)
+        b += '<path d="M16 128H424" stroke="#292929"/>'
+        b += txt(p['stack'], 16, 151, 13, '#aaa', 325)
+        b += txt('↗', 405, 152, 17, '#ddd')
+        write('proj-' + p['slug'] + '.svg', svg(p['title'] + ' · ' + status + ' · ' + p['description'], 440, 164, b))
+
+def stack(rows):
+    # Six compact tiles and a full-width tile for methods.
+    for i, (label, value) in enumerate(rows, 1):
+        w = 880 if i == len(rows) else 440
+        h = 116 if w == 880 else 126
+        b = surface(w, h) + txt(label, 16, 32, 17, '#eee', w-32)
+        b += '<path d="M16 46H' + str(w-16) + '" stroke="#292929"/>'
+        for j, line in enumerate(wrap(value, 15, w-32)[:3]):
+            b += txt(line, 16, 73+j*24, 15, '#bbb', w-32)
+        write(f'stack-{i}.svg', svg(label + ' · ' + value, w, h, b))
+
+def music(tracks):
+    for i, p in enumerate(tracks, 1):
+        b = surface(293, 184)
+        b += f'<image x="16" y="16" width="62" height="62" href="{p["art"]}"/>'
+        b += txt('TRACK / ' + f'{i:02}', 90, 29, 11, '#999', 186)
+        b += txt(p['title'], 90, 51, 20, '#eee', 186)
+        b += txt(p['artist'], 90, 72, 13, '#bbb', 186)
+        b += txt(p['album'], 16, 100, 14, '#aaa', 261)
+        b += '<path d="M16 110H277" stroke="#292929"/>'
+        for j in range(14):
+            x, height = 17+j*6, 5 + (j*17+i*11) % 23
+            b += (f'<rect x="{x}" y="{143-height/2:.1f}" width="3" height="{height}" rx="1" fill="#aaa">'
+                  f'<animate attributeName="height" values="{height};{max(3,height//3)};{height}" '
+                  f'dur="{.9+j*.03:.2f}s" begin="-{j*.08:.2f}s" repeatCount="indefinite"/></rect>')
+        b += txt('Spotify ↗', 202, 150, 14, '#ddd', 75)
+        write(f'music-{i}.svg', svg(p['title'] + ' · ' + p['artist'] + ' · ' + p['album'], 293, 184, b))
+
+def image(name, alt, width='100%'):
+    return f'<img src="./src/ascii/{name}.svg" width="{width}" alt="{esc(alt)}" />'
+
+def link(url, name, alt, width):
+    return f'<a href="{esc(url)}">{image(name, alt, width)}</a>'
+
+def readme(data):
+    # The live hero and contact images are intentionally preserved.
+    header = (HERE / 'hero-contact.html').read_text(encoding='utf-8')
+    parts = [image('featured', 'Featured projects')]
+    for p in data['projects']:
+        parts.append(link(p['url'], 'proj-' + p['slug'], p['title'] + ' · ' + p['status'], '50%'))
+    parts.append(image('stack-heading', 'Technology stack'))
+    for i, (label, value) in enumerate(data['stack'], 1):
+        parts.append(image(f'stack-{i}', label + ' · ' + value, '100%' if i == len(data['stack']) else '50%'))
+    parts += [image('activity-heading', 'GitHub activity'), image('contributions', 'GitHub contribution calendar'),
+              image('listening-heading', 'Listening')]
+    for i, p in enumerate(data['tracks'], 1):
+        parts.append(link(p['url'], f'music-{i}', p['title'] + ' · ' + p['artist'], '33.333%'))
+    content = header + ''.join(parts) + '</p>\n\n'
+    content += ('<!-- Generated by .github/scripts/build_profile.py. '
+                'The original hero and contact SVGs are preserved. '
+                'Edit profile.json for content. Activity updates via GitHub Actions. '
+                'Geist Pixel is licensed under the SIL Open Font License; see src/ascii/OFL.txt. -->\n')
+    (ROOT / 'README.md').write_text(content, encoding='utf-8')
+
+def main():
+    data = json.loads((HERE / 'profile.json').read_text(encoding='utf-8'))
+    for name, label, right in [
+        ('featured', '01 / Featured projects', 'Selected work'),
+        ('stack-heading', '02 / Technology stack', 'Tools and methods'),
+        ('activity-heading', '03 / GitHub activity', 'Contributions'),
+        ('listening-heading', '04 / Listening', 'On rotation')
+    ]:
+        heading(name, label, right)
+    projects(data['projects'])
+    stack(data['stack'])
+    music(data['tracks'])
+    readme(data)
+
+if __name__ == '__main__':
+    main()
