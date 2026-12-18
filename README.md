@@ -1,47 +1,34 @@
-# Eduardo Inocencio
+<p align="center">
+  <img src="./src/ascii/hero.svg" width="100%" alt="Eduardo Inocencio · Tech Lead, AI Engineering and Automation · São Paulo, Brazil" />
+  <img src="./src/ascii/btn-portfolio.svg" width="170" height="40" alt="Portfolio under construction" />
+  <a href="https://www.linkedin.com/in/eduardoinocencio/"><img src="./src/ascii/btn-linkedin.svg" width="170" height="40" alt="LinkedIn" /></a>
+  <a href="mailto:eduardovitor16@gmail.com"><img src="./src/ascii/btn-email.svg" width="170" height="40" alt="Email" /></a>
+  <a href="https://medium.com/@eduardovitor16"><img src="./src/ascii/btn-medium.svg" width="170" height="40" alt="Medium" /></a>
+</p>
 
-### Tech Lead | Automation, Software Engineering & Artificial Intelligence
+<p align="center">
+  <img src="./src/ascii/featured.svg" width="100%" alt="Featured projects" />
+  <a href="https://github.com/EduardoVitorInocencio/ei_poc_QuickInsightsAIPowered"><img src="./src/ascii/proj-quick-insights.svg" width="100%" alt="Quick Insights AI · In development" /></a>
+  <a href="https://github.com/EduardoVitorInocencio/TextSummarizationApp-AIPowered"><img src="./src/ascii/proj-summarization.svg" width="100%" alt="Text Summarization · In development" /></a>
+  <a href="https://github.com/EduardoVitorInocencio/ei_multi-agent-chat"><img src="./src/ascii/proj-multi-agent.svg" width="100%" alt="Multi-Agent Chat · Done" /></a>
+  <a href="https://github.com/EduardoVitorInocencio/ei-PPTXShapeExtractor"><img src="./src/ascii/proj-pptx-extractor.svg" width="100%" alt="PPTX Shape Extractor · Done" /></a>
+  <a href="https://github.com/EduardoVitorInocencio/ChatWithYourPDF"><img src="./src/ascii/proj-chat-with-pdf.svg" width="100%" alt="Chat With Your PDF · Done" /></a>
+  <a href="https://github.com/EduardoVitorInocencio/ei_eventAnnoucementSystem_Serverless"><img src="./src/ascii/proj-event-system.svg" width="100%" alt="Event Announcement System · Done" /></a>
+  <img src="./src/ascii/stack.svg" width="100%" alt="Software, AI, databases, templates, data, cloud and process improvement" />
+  <img src="./src/ascii/activity-heading.svg" width="100%" alt="GitHub activity" />
+  <img src="./src/ascii/contributions.svg" width="100%" alt="GitHub contribution calendar" />
+  <img src="./src/ascii/listening-heading.svg" width="100%" alt="Listening" />
+  <a href="https://open.spotify.com/intl-pt/track/1q8DwZtQen5fvyB7cKbShC"><img src="./src/ascii/music-1.svg" width="100%" alt="Walkin · Denzel Curry · Melt My Eyez See Your Future" /></a>
+  <a href="https://open.spotify.com/intl-pt/track/14246VCxRDGZHqlMlqWSz4"><img src="./src/ascii/music-2.svg" width="100%" alt="Wave Gods · Nas, A$AP Rocky, DJ Premier · Magic" /></a>
+  <a href="https://open.spotify.com/intl-pt/track/2jrXrZdn5PoPsMw9W0T5sn"><img src="./src/ascii/music-3.svg" width="100%" alt="Hair Down · SiR, Kendrick Lamar · Chasing Summer" /></a>
+  <img src="./src/ascii/contact.svg" width="100%" alt="Let's connect · Eduardo Inocencio · São Paulo, Brazil" />
+  <a href="https://www.linkedin.com/in/eduardoinocencio/"><img src="./src/ascii/btn-linkedin.svg" width="170" height="40" alt="LinkedIn" /></a>
+  <a href="mailto:eduardovitor16@gmail.com"><img src="./src/ascii/btn-email.svg" width="170" height="40" alt="Email" /></a>
+  <a href="https://medium.com/@eduardovitor16"><img src="./src/ascii/btn-medium.svg" width="170" height="40" alt="Medium" /></a>
+</p>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Eduardo_Inocencio-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/eduardoinocencio/)
-[![Email](https://img.shields.io/badge/Email-Contact_Me-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:eduardovitor16@gmail.com)
-[![Medium](https://img.shields.io/badge/Medium-Articles-000000?style=flat-square&logo=medium&logoColor=white)](https://medium.com/@eduardovitor16)
-
-I am a technical leader with more than 10 years of experience designing and delivering automation, software, data and AI solutions. I lead projects from discovery and architecture through development, deployment and adoption, combining hands-on experience with Python, FastAPI, React, TypeScript, SQL, Power BI and cloud platforms. My work also includes AI agents, data products, Business Intelligence, technical education and mentoring.
-
-## Core Expertise
-
-- **Automation and Software Engineering** — Internal applications, APIs, integrations and process automation.
-- **Artificial Intelligence and AI Agents** — LLM applications, agent workflows, RAG and multi-provider architectures.
-- **Data and Business Intelligence** — Data products, analytics, dashboards and decision-support solutions.
-- **Cloud and Data Engineering** — Data pipelines, serverless architectures, databases and deployment workflows.
-- **Technical Leadership and Mentoring** — Architecture, project delivery, code review, training and team development.
-
-## Featured Projects
-
-- [**Quick Insights AI Powered**](https://github.com/EduardoVitorInocencio/ei_poc_QuickInsightsAIPowered) — Multi-agent application for analyzing sales data, routing external queries and delivering insights through CLI, FastAPI and Streamlit interfaces.  
-  `Python` `FastAPI` `Streamlit` `SQLite` `LLMs`
-
-- [**Text Summarization App — AI Powered**](https://github.com/EduardoVitorInocencio/TextSummarizationApp-AIPowered) — Multi-provider LLM application for text summarization and AI-assisted spreadsheet analysis.  
-  `Python` `FastAPI` `LangChain` `OpenAI` `Groq` `Pandas`
-
-- [**Multi-Agent Chat**](https://github.com/EduardoVitorInocencio/ei_multi-agent-chat) — Structured multi-agent simulation integrating models from OpenAI, Groq and Ollama.  
-  `Python` `OpenAI` `Groq` `Ollama`
-
-- [**PPTX Shape Extractor**](https://github.com/EduardoVitorInocencio/ei-PPTXShapeExtractor) — Automation tool that extracts PowerPoint shapes, charts and grouped elements into structured JSON.  
-  `Python` `python-pptx` `JSON`
-
-- [**Chat With Your PDF**](https://github.com/EduardoVitorInocencio/ChatWithYourPDF) — RAG prototype that indexes PDF documents and answers questions using vector search.  
-  `Python` `LangChain` `OpenAI` `FAISS`
-
-- [**Event Announcement System — Serverless**](https://github.com/EduardoVitorInocencio/ei_eventAnnoucementSystem_Serverless) — Serverless event and subscription architecture built with managed AWS services.  
-  `Python` `AWS Lambda` `API Gateway` `S3` `SNS`
-
-## Technology Stack
-
-**Software Engineering:** `Python` · `FastAPI` · `React` · `TypeScript` · `SQL`
-
-**Artificial Intelligence:** `OpenAI SDK` · `LangChain` · `LangGraph` · `RAG` · `Ollama`
-
-**Data:** `Power BI` · `Pandas` · `dbt` · `DuckDB` · `SQL Databases`
-
-**Cloud and DevOps:** `Azure` · `AWS` · `Docker` · `GitHub Actions` · `Git`
+<!-- Profile assets are generated with python3 .github/scripts/build_profile.py.
+     Edit .github/scripts/profile.json to update projects, status, stack and music.
+     The activity workflow updates contributions daily. Geist Pixel is licensed
+     under the SIL Open Font License; see src/ascii/OFL.txt.
+     Project statuses are editable suggestions. -->
